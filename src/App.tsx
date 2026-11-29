@@ -1,4 +1,22 @@
 import './App.css'
+import mulayIcon from './assets/mulay.svg'
+import profileImage from './assets/profile.png'
+import sturrlIcon from './assets/sturrl.svg'
+
+const projects = [
+  {
+    name: 'Mulay',
+    domain: 'mulay.dorrl.com',
+    icon: mulayIcon,
+    description: '모두가 음악을 추천하고, 추천된 음악을 들을 수 있습니다.',
+  },
+  {
+    name: 'Sturrl',
+    domain: 'sturrl.dorrl.com',
+    icon: sturrlIcon,
+    description: '로그인 없이 문제를 공유하고, 정답을 맞히면 해설을 볼 수 있는 학습 커뮤니티입니다.',
+  },
+]
 
 const links = [
   { label: 'GitHub', value: 'github.com/dorrl', href: 'https://github.com/dorrl', type: 'github', external: true },
@@ -22,59 +40,64 @@ function LinkIcon({ type }: { type: string }) {
 
 function App() {
   return (
-    <main className="site"><div className="ambient ambient-one" aria-hidden="true" /><div className="ambient ambient-two" aria-hidden="true" />
-      <header className="hero">
-        <div className="hero-profile">
-          <div className="profile-avatar" aria-label="프로필 사진 자리">
-            <div className="profile-image"></div>
-          </div>
-          <div className="hero-copy">
-            <p className="eyebrow">도르돌</p>
-            <h1>살아 숨쉬는 무언가</h1>
-            <p className="intro">생각이 있을수도 없을수도</p>
-          </div>
-        </div>
+    <div className="site" id="top">
+      <header className="site-header">
+        <a className="wordmark" href="#top">Dorrl</a>
+        <nav className="site-nav" aria-label="페이지 메뉴">
+          <a href="#projects">프로젝트</a>
+          <a href="#contact">연락처</a>
+        </nav>
       </header>
 
-      <section className="section" aria-labelledby="projects-title">
-        <div className="section-heading">
-          <p className="section-number">01</p>
-          <h2 id="projects-title">만든거</h2>
-        </div>
-        <div className="project-grid">
-          <a className="project-card project-card--mulay" href="https://mulay.dorrl.com" rel="noreferrer" target="_blank">
-            <div className="project-card-top">
-              <span className="project-index">01</span>
-              <span className="project-kind">Online</span>
-            </div>
-            <div className="project-title-row">
-              <div className="mulay-icon" aria-label="Mulay 아이콘 자리"></div>
-              <h3>Mulay</h3>
-            </div>
-            <p className="project-description">모두가 음악을 추천하고, 추천된 음악을 들을 수 있습니다.</p>
-          </a>
-        </div>
-      </section>
+      <main className="site-main">
+        <section className="hero" aria-labelledby="page-title">
+          <div className="hero-copy">
+            <p className="profile-name">도르돌</p>
+            <h1 id="page-title">살아 숨쉬는 무언가</h1>
+            <p className="intro">생각이 있을수도 없을수도</p>
+          </div>
+          <img className="profile-image" src={profileImage} alt="" width="152" height="152" />
+        </section>
 
-      <section className="section about" aria-labelledby="about-title">
-        <div className="section-heading">
-          <p className="section-number">02</p>
-          <h2 id="about-title">개인정보</h2>
-        </div>
-        <div className="links" aria-label="연락처 및 외부 링크">
-          {links.map((link) => (
-            <a key={link.label} className={`link-card link-card--${link.type}`} href={link.href}
-              target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>
-              <span className="link-icon"><LinkIcon type={link.type} /></span>
-              <span className="link-content"><strong>{link.label}</strong><small>{link.value}</small></span>
-              <span className="link-arrow" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
-      </section>
+        <section className="section" id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">프로젝트</h2>
+          <div className="projects">
+            {projects.map((project) => (
+              <a key={project.name} className="project" href={`https://${project.domain}`} target="_blank" rel="noreferrer">
+                <span className="project-icon">
+                  <img src={project.icon} alt="" width="32" height="32" />
+                </span>
+                <div className="project-copy">
+                  <div className="project-heading">
+                    <h3>{project.name}</h3>
+                    <span className="project-domain">{project.domain}</span>
+                  </div>
+                  <p>{project.description}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
-      <footer><span>© 2026 dorrl</span></footer>
-    </main>
+        <section className="section" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">연락처</h2>
+          <div className="links">
+            {links.map((link) => (
+              <a key={link.label} className="contact-link" href={link.href}
+                target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>
+                <span className="link-icon"><LinkIcon type={link.type} /></span>
+                <span className="link-content">
+                  <strong>{link.label}</strong>
+                  <span>{link.value}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">© 2026 dorrl</footer>
+    </div>
   )
 }
 
